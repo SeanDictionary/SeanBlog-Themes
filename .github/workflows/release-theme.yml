@@ -4,7 +4,7 @@
 # 所有主题的 zip 都在该 Release 中，下载页始终拿到全部主题当前版本，不累积、不刷屏。
 #
 # - 触发：push 到 main（+ 手动 workflow_dispatch）
-# - 打包：仓库根下每个含 theme.yaml 的子目录 → dist/<slug>.zip（根目录=主题内容）
+# - 打包：仓库根下每个含 theme.yaml 的子目录 → dist/<slug>-<version>.zip（根目录=主题内容）
 # - 发版：删除旧 latest release+tag（若有，避免残留旧 zip）→ 重建 latest release，
 #   挂全部 zip，body 为各主题元数据表（名称/版本/文件/说明）+ 安装指引
 #
@@ -68,13 +68,13 @@ jobs:
             [ -n "$slug" ] && [ -n "$version" ] || { echo "::warning::Skip $d: missing slug/version"; continue; }
 
             # zip 根目录 = 主题内容（与 theme-development.md §2.1 约定一致）
-            ( cd "$d" && zip -r "../dist/${slug}.zip" . \
+            ( cd "$d" && zip -r "../dist/${slug}-${version}.zip" . \
                 -x '*.DS_Store' -x 'node_modules/*' -x '*.zip' -x '.git/*' \
                 >/dev/null )
 
             # 表格里的 | 转义，避免破坏 markdown 表格
             desc_safe=${description//|/\/}
-            echo "| ${name} | ${version} | \`${slug}.zip\` | ${desc_safe} |" >> release_body.md
+            echo "| ${name} | ${version} | \`${slug}-${version}.zip\` | ${desc_safe} |" >> release_body.md
           done
 
           if [ "$found" -eq 0 ]; then
