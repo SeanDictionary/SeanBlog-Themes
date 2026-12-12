@@ -75,16 +75,16 @@ jobs:
 
             # 更新清单：theme.yaml 的 updateUrl 指向 <release>/download/latest/<slug>.json
             sha256=$(sha256sum "dist/${slug}-${version}.zip" | cut -d' ' -f1)
-            cat > "dist/${slug}.json" <<JSON
-{
-  "slug": "${slug}",
-  "version": "${version}",
-  "zip": "https://github.com/${GITHUB_REPOSITORY}/releases/download/latest/${slug}-${version}.zip",
-  "sha256": "${sha256}",
-  "changelog": "https://github.com/${GITHUB_REPOSITORY}/blob/main/${d}/CHANGELOG.md",
-  "publishedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-}
-JSON
+            {
+              echo "{"
+              echo "  \"slug\": \"${slug}\","
+              echo "  \"version\": \"${version}\","
+              echo "  \"zip\": \"https://github.com/${GITHUB_REPOSITORY}/releases/download/latest/${slug}-${version}.zip\","
+              echo "  \"sha256\": \"${sha256}\","
+              echo "  \"changelog\": \"https://github.com/${GITHUB_REPOSITORY}/blob/main/${d}/CHANGELOG.md\","
+              echo "  \"publishedAt\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\""
+              echo "}"
+            } > "dist/${slug}.json"
 
             # 表格里的 | 转义，避免破坏 markdown 表格
             desc_safe=${description//|/\/}
