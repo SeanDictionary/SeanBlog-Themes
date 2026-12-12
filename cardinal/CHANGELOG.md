@@ -5,7 +5,9 @@
 
 ## [Unreleased]
 
-（暂无）
+### Changed
+
+- 评论表单支持后台「评论表单」设置：根据 ctx `commentForm.requireGuestName` / `requireGuestEmail` 为昵称、邮箱输入框加 `required` / `aria-required`（不显示必填星号，由浏览器原生校验拦截）。依赖 Frame ≥ 0.7.5。
 
 ## [3.9.1] - 2026-12-03
 
