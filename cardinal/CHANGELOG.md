@@ -7,6 +7,7 @@
 
 ### Changed
 
+- `theme.yaml` 作者改为 SeanDictionary。
 - `theme.yaml` 新增 `updateUrl`，指向本主题在 Themes 仓库 `latest` Release 中的更新清单（`cardinal.json`），供 Frame 后台「检查更新 / 更新主题」使用（Frame ≥ 0.7.5）。
 - 评论表单支持后台「评论表单」设置：根据 ctx `commentForm.requireGuestName` / `requireGuestEmail` 为昵称、邮箱输入框加 `required` / `aria-required`（不显示必填星号，由浏览器原生校验拦截）。依赖 Frame ≥ 0.7.5。
 
