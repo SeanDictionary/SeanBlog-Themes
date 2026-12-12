@@ -5,6 +5,7 @@
 #
 # - 触发：push 到 main（+ 手动 workflow_dispatch）
 # - 打包：仓库根下每个含 theme.yaml 的子目录 → dist/<slug>-<version>.zip（根目录=主题内容）
+#           并生成 dist/<slug>.json 更新清单（版本 / zip 地址 / sha256 / changelog），供 Frame 后台「检查更新」使用
 # - 发版：删除旧 latest release+tag（若有，避免残留旧 zip）→ 重建 latest release，
 #   挂全部 zip，body 为各主题元数据表（名称/版本/文件/说明）+ 安装指引
 #
@@ -72,6 +73,19 @@ jobs:
                 -x '*.DS_Store' -x 'node_modules/*' -x '*.zip' -x '.git/*' \
                 >/dev/null )
 
+            # 更新清单：theme.yaml 的 updateUrl 指向 <release>/download/latest/<slug>.json
+            sha256=$(sha256sum "dist/${slug}-${version}.zip" | cut -d' ' -f1)
+            cat > "dist/${slug}.json" <<JSON
+{
+  "slug": "${slug}",
+  "version": "${version}",
+  "zip": "https://github.com/${GITHUB_REPOSITORY}/releases/download/latest/${slug}-${version}.zip",
+  "sha256": "${sha256}",
+  "changelog": "https://github.com/${GITHUB_REPOSITORY}/blob/main/${d}/CHANGELOG.md",
+  "publishedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+}
+JSON
+
             # 表格里的 | 转义，避免破坏 markdown 表格
             desc_safe=${description//|/\/}
             echo "| ${name} | ${version} | \`${slug}-${version}.zip\` | ${desc_safe} |" >> release_body.md
@@ -102,7 +116,7 @@ jobs:
           # 删除旧 latest release + tag（若存在），避免残留旧 zip / 已删主题的旧文件
           gh release delete latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
           # 重建 latest release，挂全部 zip
-          gh release create latest dist/*.zip \
+          gh release create latest dist/*.zip dist/*.json \
             --target "$GITHUB_SHA" \
             --title "Themes (latest)" \
             --notes-file release_body.md \
