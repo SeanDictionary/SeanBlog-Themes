@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+（暂无）
+
+## [3.9.2] - 2026-12-13
+
 ### Changed
 
 - `theme.yaml` 作者改为 SeanDictionary。
