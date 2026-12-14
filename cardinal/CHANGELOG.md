@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+（暂无）
+
+## [3.9.3] - 2026-12-14
+
 ### Changed
 
 - `default.hbs` 不再单独输出 `<link rel="icon">`：平台已通过 `{{{seo_head}}}` 注入完整的图标标签组（含 `sizes` / `type` / `apple-touch-icon`，并由 `siteIcon` 自动派生多尺寸图标），主题重复输出会与派生图标冲突。
